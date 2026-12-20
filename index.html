@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Hania Fashion Store — maxis, lehengas, suits, night suits and matching couple clothes. Rs 200 advance only, remaining cash on delivery.">
+<link rel="icon" href="data:,">
+<title>Hania Fashion Store</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#fff0f5; --bg2:#ffe4ee; --card:#fffafc; --ink:#3d1226; --muted:#7a4a5f;
+    --rose:#c2185b; --rose-dark:#8e0e42; --rose-soft:#f8bbd0; --gold:#b8860b;
+    --line:#f3c6d8; --ok:#1b7a43; --warn-bg:#fff3e0; --warn:#8a4b00;
+    --shadow:0 10px 30px rgba(194,24,91,.13);
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,var(--bg) 0%,#fff7fa 55%,var(--bg) 100%);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+  button,select,input,textarea{font:inherit}
+  button,[role="button"],select,input:not([type="checkbox"]){min-height:40px}
+  a{color:var(--rose-dark)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+  /* floating petals */
+  .petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .petal{position:absolute;top:-24px;width:14px;height:14px;background:radial-gradient(circle at 30% 30%,#ffd7e8,#f48fb1);border-radius:80% 0 80% 0;opacity:.55;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) rotate(320deg)}}
+  @media (prefers-reduced-motion:reduce){.petal{display:none}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+  header.hero{position:relative;z-index:1;text-align:center;padding:44px 16px 26px}
+  .hero .brand{font-size:clamp(2.4rem,8vw,4rem);margin:0;color:var(--rose-dark);letter-spacing:.5px;line-height:1.1}
+  .hero .season{margin:12px auto 0;max-width:680px;color:var(--rose-dark);font-size:1.05rem;font-weight:600;line-height:1.55}
+  .hero .tag{margin:8px auto 0;max-width:620px;color:var(--muted);font-size:1.02rem;line-height:1.55}
+  .hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease;min-height:44px}
+  .btn:active{transform:scale(.98)}
+  .btn-rose{background:linear-gradient(135deg,#e91e63,var(--rose-dark));color:#fff;box-shadow:0 8px 20px rgba(194,24,91,.35)}
+  .btn-rose:hover{transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--rose-dark);border:2px solid var(--rose-soft)}
+  .btn-wa{background:#128c4a;color:#fff}
+  .btn-big{width:100%;padding:16px 22px;font-size:1.08rem;border-radius:16px}
+
+  .strip{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px auto 6px}
+  .strip .cell{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+  .strip b{color:var(--rose-dark)}
+  .strip p{margin:4px 0 0;color:var(--muted);font-size:.92rem;line-height:1.45}
+
+  section{position:relative;z-index:1;padding:30px 0 8px}
+  .sec-head{text-align:center;margin-bottom:18px}
+  .sec-head h2{margin:0;font-size:clamp(1.5rem,4.5vw,2.1rem);color:var(--rose-dark)}
+  .sec-head p{margin:6px auto 0;color:var(--muted);max-width:640px;line-height:1.5}
+
+  .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .offer{border-radius:18px;padding:18px;background:linear-gradient(140deg,#fff,#ffe9f2);border:1px solid var(--line);box-shadow:var(--shadow);text-align:center}
+  .offer .big{font-family:Georgia,serif;font-size:1.5rem;color:var(--rose-dark)}
+  .offer p{margin:6px 0 0;color:var(--muted);line-height:1.5;font-size:.94rem}
+  .offer .gift{display:inline-block;margin-top:10px;background:#fff;border:1px dashed var(--rose);color:var(--rose-dark);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.88rem}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0 18px}
+  .chip{border:2px solid var(--rose-soft);background:#fff;color:var(--rose-dark);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-height:40px}
+  .chip[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:11px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;text-align:left;padding:0;width:100%;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease;animation:rise .5s ease both}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(194,24,91,.2)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .thumb{aspect-ratio:4/5;width:100%;object-fit:cover;display:block;background:var(--bg2)}
+  .placeholder{aspect-ratio:4/5;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;color:#fff;position:relative;overflow:hidden}
+  .placeholder::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.35),transparent 45%),radial-gradient(circle at 85% 90%,rgba(255,255,255,.25),transparent 40%)}
+  .placeholder svg{width:64px;height:64px;position:relative;z-index:1;opacity:.95}
+  .placeholder .ph-name{position:relative;z-index:1;font-family:Georgia,serif;font-size:1.02rem;line-height:1.3;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+  .placeholder .ph-note{position:relative;z-index:1;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+  .card-body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .card-body h3{margin:0;font-size:1rem;line-height:1.3;color:var(--ink)}
+  .card-body .sub{color:var(--muted);font-size:.85rem;line-height:1.4}
+  .price{margin-top:auto;padding-top:6px;font-size:1.18rem;font-weight:800;color:var(--rose-dark)}
+  .price small{font-size:.75rem;color:var(--muted);font-weight:600}
+  .view{font-weight:700;color:var(--rose);font-size:.88rem}
+  .badge{align-self:flex-start;background:var(--bg2);color:var(--rose-dark);border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:800;letter-spacing:.03em}
+
+  .couple-band{background:linear-gradient(150deg,#4a1030,#8e0e42 60%,#c2185b);border-radius:26px;padding:26px 18px 22px;color:#fff;box-shadow:var(--shadow)}
+  .couple-band .sec-head h2{color:#fff}
+  .couple-band .sec-head p{color:#ffd7e8}
+  .couple-band .card{border:0}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .step .num{width:34px;height:34px;border-radius:50%;background:var(--rose);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:8px}
+  .step p{margin:0;color:var(--muted);line-height:1.55;font-size:.94rem}
+  .step b{color:var(--ink)}
+
+  .policy{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+  .policy ul{margin:0;padding-left:20px;line-height:1.75;color:var(--muted)}
+  .policy b{color:var(--ink)}
+
+  /* order form */
+  .order-box{background:var(--card);border:2px solid var(--rose-soft);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+  .advance-note{background:linear-gradient(135deg,#ffe4ee,#fff);border:1px solid var(--rose-soft);border-radius:16px;padding:14px 16px;line-height:1.6;margin-bottom:18px}
+  .advance-note .amt{font-size:1.25rem;font-weight:800;color:var(--rose-dark)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  label{font-weight:700;font-size:.92rem}
+  input,select,textarea{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;color:var(--ink);width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--rose-soft);border-color:var(--rose)}
+  .hint{font-size:.83rem;color:var(--muted);line-height:1.45}
+  .summary{background:#fff7fa;border:1px dashed var(--rose);border-radius:16px;padding:15px 17px;margin:18px 0;line-height:1.9}
+  .summary .row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .summary .total{font-size:1.2rem;font-weight:800;color:var(--rose-dark);border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+  #shotPreview{display:none;max-width:220px;width:100%;border-radius:14px;border:1px solid var(--line);margin-top:8px}
+  .msg{display:none;border-radius:16px;padding:16px 18px;margin-top:16px;line-height:1.65}
+  .msg.show{display:block}
+  .msg.warn{background:var(--warn-bg);border:1px solid #f0c98a;color:#5c3700}
+  .msg.ok{background:#e7f6ec;border:1px solid #9fd8b4;color:#0d4d27}
+  .msg.err{background:#fdecec;border:1px solid #f3a8a8;color:#6b1111}
+  .msg .btn{margin-top:12px}
+
+  footer{position:relative;z-index:1;text-align:center;padding:36px 16px 90px;color:var(--muted);line-height:1.7}
+  footer .serif{color:var(--rose-dark);font-size:1.2rem}
+
+  .wa-float{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;background:#128c4a;color:#fff;border-radius:999px;padding:13px 19px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.25);display:inline-flex;align-items:center;min-height:48px}
+
+  /* modal */
+  .overlay{display:none;position:fixed;inset:0;background:rgba(61,18,38,.55);z-index:60;padding:14px;overflow-y:auto}
+  .overlay.open{display:block}
+  .modal{background:#fffafc;max-width:680px;margin:24px auto;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:rise .3s ease both}
+  .modal .thumb,.modal .placeholder{aspect-ratio:16/11}
+  .modal-body{padding:20px 22px 24px}
+  .modal-body h3{margin:0 0 4px;font-size:1.45rem;color:var(--rose-dark)}
+  .modal-price{font-size:1.5rem;font-weight:800;color:var(--rose-dark);margin:8px 0}
+  .specs{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:.94rem}
+  .specs td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  .specs td:first-child{font-weight:700;color:var(--muted);width:38%}
+  .close-x{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--rose-dark);font-size:1.2rem;font-weight:800;cursor:pointer;z-index:2}
+  .modal-media{position:relative}
+  .pack-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}
+  @media(max-width:520px){.pack-row{grid-template-columns:1fr}}
+  .pack-opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:11px;cursor:pointer;text-align:left;line-height:1.45}
+  .pack-opt[aria-pressed="true"]{border-color:var(--rose);background:#fff0f5}
+  .pack-opt b{color:var(--rose-dark)}
+  .pack-opt span{display:block;font-size:.83rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<header class="hero">
+  <h1 class="brand">Hania Fashion Store</h1>
+  <p class="season">Eid season aur shadiyon ke season ke liye pyaray aur achay designs — maxis, lehengas, suits aur matching couple clothes, har khushi ke mauqay ke liye best.</p>
+  <p class="tag">Pretty maxis, lehengas, suits, night suits and matching couple clothes — order easily, pay only <b>Rs 200 advance</b>, and pay the rest cash on delivery.</p>
+  <div class="hero-cta">
+    <a class="btn btn-rose" href="#collection">Shop the Collection</a>
+    <a class="btn btn-ghost" href="#couple">Couple Clothes</a>
+    <a class="btn btn-ghost" href="#order">Order Now</a>
+  </div>
+  <div class="wrap strip">
+    <div class="cell"><b>Rs 200 advance only</b><p>Send Rs 200 via JazzCash or SadaPay to confirm your order. The remaining amount is cash on delivery.</p></div>
+    <div class="cell"><b>Check before you accept</b><p>Open and check your parcel in front of the rider. Accept only if it is the same product you ordered.</p></div>
+    <div class="cell"><b>7-day return</b><p>Wrong, different or incomplete product? Return it within 7 days.</p></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="offers-h">
+    <div class="sec-head"><h2 id="offers-h">Pack Offers &amp; Free Gifts</h2><p>Choose a pack on any product and save more.</p></div>
+    <div class="offers">
+      <div class="offer"><div class="big">Single</div><p>One piece at the normal price.</p><span class="gift">No gift</span></div>
+      <div class="offer"><div class="big">Pack of 2 — 10% OFF</div><p>Two pieces with 10% discount on the total.</p><span class="gift">Free gift: Pink Hair Bow</span></div>
+      <div class="offer"><div class="big">Pack of 3 — 15% OFF</div><p>Three pieces with 15% discount on the total.</p><span class="gift">Free gift: Pack of 5 Golden Scrunchies</span></div>
+    </div>
+  </section>
+
+  <section id="collection" aria-labelledby="collection-h">
+    <div class="sec-head"><h2 id="collection-h">Our Collection</h2><p>Tap any product to see its details and order.</p></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter products"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="couple" aria-labelledby="couple-h">
+    <div class="couple-band">
+      <div class="sec-head">
+        <h2 id="couple-h">Couple Clothes</h2>
+        <p>Matching couple pajama / night-suit sets — cotton jersey, pack of 2 (one for him, one for her). Size: Medium available. Each set Rs 3,550.</p>
+      </div>
+      <div class="grid" id="coupleGrid"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <div class="sec-head"><h2 id="how-h">How to Order</h2></div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><p><b>Choose your product</b> and tap Order. Pick your size and pack.</p></div>
+      <div class="step"><div class="num">2</div><p><b>Send Rs 200 advance only</b> via JazzCash or SadaPay to <b>0336 9520204</b> for order confirmation.</p></div>
+      <div class="step"><div class="num">3</div><p><b>Upload the payment screenshot</b> in the order form below and submit your order.</p></div>
+      <div class="step"><div class="num">4</div><p><b>Pay the remaining amount cash on delivery.</b> Open and check the parcel in front of the rider before accepting.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="policy-h">
+    <div class="sec-head"><h2 id="policy-h">Return Policy</h2></div>
+    <div class="policy">
+      <ul>
+        <li><b>7-day return:</b> you can return within 7 days if the product is wrong, different or incomplete.</li>
+        <li><b>Open and check the parcel in front of the rider</b> when it arrives.</li>
+        <li><b>Accept only if it is the same product</b> you ordered.</li>
+        <li>If the product is <b>wrong, different or incomplete</b>, return it within 7 days.</li>
+        <li>Only <b>Rs 200 advance</b> is paid first for order confirmation; the remaining amount is cash on delivery.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="order" aria-labelledby="order-h">
+    <div class="sec-head"><h2 id="order-h">Place Your Order</h2><p>Fill the form, send the Rs 200 advance, and upload your payment screenshot.</p></div>
+    <form class="order-box" id="orderForm" novalidate>
+      <div class="advance-note">
+        <span class="amt">Rs 200 advance only</span> — send via <b>JazzCash</b> or <b>SadaPay</b> to <b>0336 9520204</b>, then upload the payment screenshot below. The remaining amount is <b>cash on delivery (COD)</b>.
+      </div>
+      <div class="form-grid">
+        <div class="field"><label for="fName">Your name *</label><input id="fName" name="name" autocomplete="name" required placeholder="Full name"></div>
+        <div class="field"><label for="fPhone">Phone / WhatsApp number *</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" required placeholder="03xx xxxxxxx"></div>
+        <div class="field full"><label for="fAddress">Complete address *</label><textarea id="fAddress" name="address" rows="2" required placeholder="House, street, area"></textarea></div>
+        <div class="field"><label for="fCity">City *</label><input id="fCity" name="city" autocomplete="address-level2" required placeholder="Your city"></div>
+        <div class="field"><label for="fProduct">Product *</label><select id="fProduct" name="product" required></select></div>
+        <div class="field"><label for="fSize">Size *</label><select id="fSize" name="size" required></select><span class="hint" id="sizeHint"></span></div>
+        <div class="field"><label for="fPack">Pack *</label>
+          <select id="fPack" name="pack" required>
+            <option value="1">Single — no discount, no gift</option>
+            <option value="2">Pack of 2 — 10% OFF + Pink Hair Bow gift</option>
+            <option value="3">Pack of 3 — 15% OFF + Pack of 5 Golden Scrunchies gift</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="fShot">Payment screenshot (Rs 200 advance) *</label>
+          <input id="fShot" name="screenshot" type="file" accept="image/*" required>
+          <span class="hint">Image file only, maximum 6 MB. Please upload the JazzCash / SadaPay screenshot of your Rs 200 advance.</span>
+          <img id="shotPreview" alt="Preview of your payment screenshot">
+          <span class="hint" id="shotInfo"></span>
+        </div>
+      </div>
+
+      <div class="summary" id="summary" aria-live="polite"></div>
+
+      <button type="submit" class="btn btn-rose btn-big" id="submitBtn">Submit Order</button>
+      <div class="msg" id="formMsg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="serif">Hania Fashion Store</div>
+  <div>Order help on WhatsApp: <a href="https://wa.me/923369520204" target="_blank" rel="noopener">0336 9520204</a></div>
+  <div>Rs 200 advance only via JazzCash / SadaPay &middot; Remaining cash on delivery &middot; 7-day return</div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/923369520204?text=Assalamualaikum!%20I%20want%20to%20order%20from%20Hania%20Fashion%20Store." target="_blank" rel="noopener">WhatsApp Order</a>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+/* =====================================================================
+   ORDER SUBMISSION CONFIG  —  fill these in when the Google route is ready
+   ---------------------------------------------------------------------
+   Intended flow (Haniya's haniyawebsite Google account):
+   - The order row goes to a Google Sheet.
+   - The payment screenshot file goes to a haniyawebsite Google Drive
+     folder via the order-form route.
+   - The Sheet row contains a screenshot Drive link / preview column.
+   - Muse checks the Sheet / Drive link for new orders.
+
+   Option A (preferred, supports the screenshot file):
+     ORDER_ENDPOINT = URL of a multipart form endpoint (for example a
+     Google Apps Script web app) that saves the screenshot to Drive and
+     appends the order row (with the Drive link) to the Sheet.
+     The form then POSTs multipart FormData including the screenshot.
+
+   Option B (Google Form):
+     GOOGLE_FORM_ACTION = the form's ".../formResponse" URL, and
+     GOOGLE_FORM_ENTRIES = the entry.<id> names for each field.
+     Text fields are submitted to the form (which feeds the Sheet).
+     NOTE: Google Forms file-upload questions need Google sign-in, so
+     with Option B the customer is also asked to send the payment
+     screenshot on WhatsApp.
+
+   If both are empty, the order is NOT sent anywhere: the customer sees
+   a clear "order has NOT been sent yet" message with a WhatsApp button
+   (prefilled order details) and is asked to send the screenshot there.
+   ===================================================================== */
+var ORDER_ENDPOINT = "";        // e.g. "https://script.google.com/macros/s/XXXX/exec"
+var GOOGLE_FORM_ACTION = "";    // e.g. "https://docs.google.com/forms/d/e/XXXX/formResponse"
+var GOOGLE_FORM_ENTRIES = {
+  name: "",       // e.g. "entry.123456789"
+  phone: "",
+  address: "",
+  city: "",
+  product: "",
+  size: "",
+  pack: "",
+  total: "",
+  gift: "",
+  screenshot: ""  // only usable if the form has a text field for a link;
+                  // file upload via Google Forms needs Google sign-in
+};
+var WHATSAPP_NUMBER = "923369520204"; // 0336 9520204
+var ADVANCE = 200;
+var MAX_SHOT_BYTES = 6 * 1024 * 1024;
+
+/* ---------------- product data (selling prices, PKR) ---------------- */
+var PRODUCTS = [
+  {id:"purple-mirror-maxi", name:"Purple Mirror Work Maxi", price:5750, cat:"Maxi & Lehenga", color:"linear-gradient(150deg,#7b1fa2,#4a148c)", sub:"Mirror work maxi dress", specs:[["Style","Maxi with mirror work"],["Colour","Purple"],["Pack options","Single / Pack of 2 (10% off) / Pack of 3 (15% off)"]]},
+  {id:"maroon-lehenga", name:"Maroon Lehenga Set", price:5750, cat:"Maxi & Lehenga", color:"linear-gradient(150deg,#8e2434,#5c1220)", sub:"Lehenga set", specs:[["Style","Lehenga set"],["Colour","Maroon"],["Pack options","Single / Pack of 2 (10% off) / Pack of 3 (15% off)"]]},
+  {id:"royal-blue-lehenga", name:"Royal Blue Lehenga", price:6200, cat:"Maxi & Lehenga", color:"linear-gradient(150deg,#1e4fa3,#0d2a63)", sub:"Lehenga", specs:[["Style","Lehenga"],["Colour","Royal blue"],["Pack options","Single / Pack of 2 (10% off) / Pack of 3 (15% off)"]]},
+  {id:"printed-shirt-trouser", name:"Printed Shirt Trouser Set", price:3600, cat:"Suits & Sets", color:"linear-gradient(150deg,#00897b,#004d40)", sub:"Printed shirt with trouser", specs:[["Style","Printed shirt trouser set"],["Pieces","Shirt + trouser"],["Pack options","Single / Pack of 2 (10% off) / Pack of 3 (15% off)"]]},
+  {id:"green-shamoz-maxi", name:"Green Shamoz Silk Maxi", price:4350, cat:"Maxi & Lehenga", color:"linear-gradient(150deg,#2e7d32,#12451a)", sub:"Shamoz silk maxi", specs:[["Style","Maxi"],["Fabric","Shamoz silk"],["Colour","Green"],["Pack options","Single / Pack of 2 (10% off) / Pack of 3 (15% off)"]]},
+  {id:"purple-silk-maxi", name:"Purple Silk Embroidered Maxi", price:4650, cat:"Maxi & Lehenga", color:"linear-gradient(150deg,#9c27b0,#5e146e)", sub:"Silk maxi with embroidery", specs:[["Style","Embroidered maxi"],["Fabric","Silk"],["Colour","Purple"],["Pack options","Single / Pack of 2 (10% off) / Pack of 3 (15% off)"]]},
+  {id:"white-rose-suit", name:"White Rose 3-Piece Suit", price:5050, cat:"Suits & Sets", color:"linear-gradient(150deg,#d7a1b5,#a86a83)", sub:"3-piece suit", specs:[["Style","3-piece suit"],["Colour","White rose"],["Pack options","Single / Pack of 2 (10% off) / Pack of 3 (15% off)"]]},
+  {id:"maroon-kurta-pajama", name:"Maroon Printed Kurta Pajama", price:3600, cat:"Suits & Sets", color:"linear-gradient(150deg,#a03040,#641624)", sub:"Printed kurta pajama", specs:[["Style","Printed kurta pajama"],["Pieces","Kurta + pajama"],["Colour","Maroon"],["Pack options","Single / Pack of 2 (10% off) / Pack of 3 (15% off)"]]},
+  {id:"turquoise-trouser", name:"Turquoise Linen Trouser", price:2100, cat:"Suits & Sets", color:"linear-gradient(150deg,#26a6a0,#0f5f5c)", sub:"Linen trouser", specs:[["Style","Trouser"],["Fabric","Linen"],["Colour","Turquoise"],["Pack options","Single / Pack of 2 (10% off) / Pack of 3 (15% off)"]]},
+  {id:"black-chiffon-maxi", name:"Black Chiffon Maxi", price:5900, cat:"Maxi & Lehenga", color:"linear-gradient(150deg,#4a4a52,#17171c)", sub:"Chiffon maxi", specs:[["Style","Maxi"],["Fabric","Chiffon"],["Colour","Black"],["Pack options","Single / Pack of 2 (10% off) / Pack of 3 (15% off)"]]},
+  {id:"cotton-bra-pack2", name:"Cotton Bra Pack of 2", price:1950, cat:"Night & Intimate", color:"linear-gradient(150deg,#ef7fa8,#c2185b)", sub:"Pack of 2 cotton bras, sizes 32–42", sizes:["32","34","36","38","40","42"], specs:[["Style","Cotton bra"],["Pack","Pack of 2"],["Sizes","32, 34, 36, 38, 40, 42"]]},
+  {id:"butterfly-night-suit", name:"Butterfly Night Suit", price:3000, cat:"Night & Intimate", color:"linear-gradient(150deg,#7e57c2,#4527a0)", sub:"Night suit, sizes M / L / XL", sizes:["Medium (M)","Large (L)","Extra Large (XL)"], specs:[["Style","Night suit"],["Sizes","M, L, XL"],["Pack options","Single / Pack of 2 (10% off) / Pack of 3 (15% off)"]]},
+  {id:"purple-silk-night-suit", name:"Purple Silk Night Suit", price:2600, cat:"Night & Intimate", color:"linear-gradient(150deg,#ab47bc,#6a1b7a)", sub:"Silk night suit", specs:[["Style","Night suit"],["Fabric","Silk"],["Colour","Purple"],["Pack options","Single / Pack of 2 (10% off) / Pack of 3 (15% off)"]]},
+  {id:"red-bikini-set", name:"Red Bikini Set", price:2300, cat:"Night & Intimate", color:"linear-gradient(150deg,#e53935,#8e1414)", sub:"Bikini set", specs:[["Style","Bikini set"],["Colour","Red"],["Pack options","Single / Pack of 2 (10% off) / Pack of 3 (15% off)"]]}
+];
+var COUPLE = [
+  {id:"couple-king-queen", name:"Night Suit Pack of 2 Couple King Queen", price:3550, cat:"Couple Clothes", color:"linear-gradient(150deg,#3949ab,#1a237e)", sub:"Matching couple night suit, pack of 2", sizes:["Medium"], img:"https://static.markaz.app/pakistan/products/62-2919-17720-product-1.jpeg", specs:[["Style","Matching couple pajama / night suit set"],["Fabric","Cotton jersey"],["Pack","Pack of 2 (his + hers)"],["Size","Medium available"]]},
+  {id:"couple-wifey-hubby", name:"Matching Couple Wifey Hubby", price:3550, cat:"Couple Clothes", color:"linear-gradient(150deg,#ec407a,#880e4f)", sub:"Matching couple night suit, pack of 2", sizes:["Medium"], specs:[["Style","Matching couple pajama / night suit set"],["Fabric","Cotton jersey"],["Pack","Pack of 2 (his + hers)"],["Size","Medium available"]]},
+  {id:"couple-king-queen-lavender", name:"Matching Couple King Queen Lavender", price:3550, cat:"Couple Clothes", color:"linear-gradient(150deg,#9575cd,#512da8)", sub:"Matching couple night suit, pack of 2", sizes:["Medium"], specs:[["Style","Matching couple pajama / night suit set"],["Fabric","Cotton jersey"],["Pack","Pack of 2 (his + hers)"],["Colour","Lavender"],["Size","Medium available"]]}
+];
+var ALL = PRODUCTS.concat(COUPLE);
+
+/* ---------------- helpers ---------------- */
+function rs(n){ return "Rs " + Math.round(n).toLocaleString("en-US"); }
+function byId(id){ for(var i=0;i<ALL.length;i++) if(ALL[i].id===id) return ALL[i]; return ALL[0]; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function packInfo(pack){
+  if(pack===2) return {qty:2, off:0.10, gift:"Pink Hair Bow", label:"Pack of 2 (10% OFF)"};
+  if(pack===3) return {qty:3, off:0.15, gift:"Pack of 5 Golden Scrunchies", label:"Pack of 3 (15% OFF)"};
+  return {qty:1, off:0, gift:"No gift", label:"Single"};
+}
+function totals(product, pack){
+  var p = packInfo(pack);
+  var subtotal = product.price * p.qty;
+  var discount = Math.round(subtotal * p.off);
+  var total = subtotal - discount;
+  return {subtotal:subtotal, discount:discount, total:total, advance:ADVANCE, cod:Math.max(total-ADVANCE,0), gift:p.gift, label:p.label};
+}
+var DRESS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.3" aria-hidden="true"><path d="M9 3c0 2 1.2 3 3 3s3-1 3-3l1.5 4L14 10l2.5 10h-9L10 10 7.5 7 9 3z" stroke-linejoin="round"/></svg>';
+function mediaHTML(p){
+  if(p.img) return '<img class="thumb" src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy">';
+  return '<div class="placeholder" style="background:'+p.color+'" role="img" aria-label="'+esc(p.name)+' (photo coming soon)">'+DRESS_SVG+'<div class="ph-name">'+esc(p.name)+'</div><div class="ph-note">Photo coming soon</div></div>';
+}
+function cardHTML(p, i){
+  return '<button type="button" class="card" data-open="'+p.id+'" style="animation-delay:'+(i*45)+'ms" aria-label="View '+esc(p.name)+', '+rs(p.price)+'">'
+    + mediaHTML(p)
+    + '<span class="card-body"><span class="badge">'+esc(p.cat)+'</span>'
+    + '<h3>'+esc(p.name)+'</h3><span class="sub">'+esc(p.sub)+'</span>'
+    + '<span class="price">'+rs(p.price)+' <small>/ piece</small></span>'
+    + '<span class="view">Tap to view &amp; order &rarr;</span></span></button>';
+}
+
+/* ---------------- render grids + filters ---------------- */
+var grid = document.getElementById("grid");
+var coupleGrid = document.getElementById("coupleGrid");
+var filtersEl = document.getElementById("filters");
+var CATS = ["All","Maxi & Lehenga","Suits & Sets","Night & Intimate"];
+function renderGrid(cat){
+  var list = PRODUCTS.filter(function(p){ return cat==="All" || p.cat===cat; });
+  grid.innerHTML = list.map(cardHTML).join("");
+}
+filtersEl.innerHTML = CATS.map(function(c,i){
+  return '<button type="button" class="chip" data-cat="'+esc(c)+'" aria-pressed="'+(i===0)+'">'+esc(c)+'</button>';
+}).join("");
+filtersEl.addEventListener("click", function(e){
+  var b = e.target.closest("[data-cat]"); if(!b) return;
+  filtersEl.querySelectorAll(".chip").forEach(function(ch){ ch.setAttribute("aria-pressed", ch===b ? "true":"false"); });
+  renderGrid(b.getAttribute("data-cat"));
+});
+renderGrid("All");
+coupleGrid.innerHTML = COUPLE.map(cardHTML).join("");
+
+/* petals */
+(function(){
+  var box = document.getElementById("petals"), html = "";
+  for(var i=0;i<14;i++){
+    html += '<span class="petal" style="left:'+(Math.random()*100)+'%;animation-duration:'+(9+Math.random()*10)+'s;animation-delay:'+(-Math.random()*12)+'s;width:'+(9+Math.random()*10)+'px;height:'+(9+Math.random()*10)+'px"></span>';
+  }
+  box.innerHTML = html;
+})();
+
+/* ---------------- detail modal ---------------- */
+var overlay = document.getElementById("overlay");
+var modal = document.getElementById("modal");
+var modalPack = 1, modalProduct = null;
+function openModal(id){
+  modalProduct = byId(id); modalPack = 1;
+  var p = modalProduct;
+  var specs = p.specs.map(function(s){ return "<tr><td>"+esc(s[0])+"</td><td>"+esc(s[1])+"</td></tr>"; }).join("")
+    + "<tr><td>Advance</td><td>Rs 200 only via JazzCash / SadaPay 0336 9520204</td></tr>"
+    + "<tr><td>Remaining</td><td>Cash on delivery</td></tr>"
+    + "<tr><td>Return</td><td>7-day return for wrong / different / incomplete product</td></tr>";
+  modal.innerHTML =
+    '<div class="modal-media">'+mediaHTML(p)+'<button type="button" class="close-x" id="modalClose" aria-label="Close">&times;</button></div>'
+    + '<div class="modal-body"><span class="badge">'+esc(p.cat)+'</span>'
+    + '<h3 id="modalTitle">'+esc(p.name)+'</h3><div class="sub" style="color:var(--muted)">'+esc(p.sub)+'</div>'
+    + '<div class="modal-price">'+rs(p.price)+'</div>'
+    + '<table class="specs">'+specs+'</table>'
+    + '<b>Choose your pack:</b><div class="pack-row" id="packRow">'
+    +   '<button type="button" class="pack-opt" data-pack="1" aria-pressed="true"><b>Single</b><span>'+rs(p.price)+' &middot; no gift</span></button>'
+    +   '<button type="button" class="pack-opt" data-pack="2" aria-pressed="false"><b>Pack of 2 — 10% OFF</b><span>'+rs(totals(p,2).total)+' &middot; free Pink Hair Bow</span></button>'
+    +   '<button type="button" class="pack-opt" data-pack="3" aria-pressed="false"><b>Pack of 3 — 15% OFF</b><span>'+rs(totals(p,3).total)+' &middot; free Pack of 5 Golden Scrunchies</span></button>'
+    + '</div>'
+    + '<button type="button" class="btn btn-rose btn-big" id="modalOrder">Order Now — '+rs(p.price)+'</button>'
+    + '<p class="hint" style="text-align:center;margin-top:10px">Only Rs 200 advance to confirm. Remaining cash on delivery.</p>'
+    + '</div>';
+  overlay.classList.add("open");
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+  document.getElementById("packRow").addEventListener("click", function(e){
+    var b = e.target.closest("[data-pack]"); if(!b) return;
+    modalPack = parseInt(b.getAttribute("data-pack"),10);
+    modal.querySelectorAll(".pack-opt").forEach(function(o){ o.setAttribute("aria-pressed", o===b ? "true":"false"); });
+    document.getElementById("modalOrder").textContent = "Order Now — " + rs(totals(modalProduct, modalPack).total);
+  });
+  document.getElementById("modalOrder").addEventListener("click", function(){
+    closeModal();
+    selectProduct(modalProduct.id, modalPack);
+    document.getElementById("order").scrollIntoView({behavior:"smooth"});
+    setTimeout(function(){ document.getElementById("fName").focus({preventScroll:true}); }, 650);
+  });
+}
+function closeModal(){ overlay.classList.remove("open"); }
+overlay.addEventListener("click", function(e){ if(e.target===overlay) closeModal(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeModal(); });
+document.addEventListener("click", function(e){
+  var c = e.target.closest("[data-open]");
+  if(c) openModal(c.getAttribute("data-open"));
+});
+
+/* ---------------- order form ---------------- */
+var fProduct = document.getElementById("fProduct");
+var fSize = document.getElementById("fSize");
+var fPack = document.getElementById("fPack");
+var summaryEl = document.getElementById("summary");
+fProduct.innerHTML =
+  '<optgroup label="Collection">' + PRODUCTS.map(function(p){ return '<option value="'+p.id+'">'+esc(p.name)+" — "+rs(p.price)+'</option>'; }).join("") + '</optgroup>'
+  + '<optgroup label="Couple Clothes">' + COUPLE.map(function(p){ return '<option value="'+p.id+'">'+esc(p.name)+" — "+rs(p.price)+'</option>'; }).join("") + '</optgroup>';
+
+function refreshSizes(){
+  var p = byId(fProduct.value);
+  var sizes = p.sizes && p.sizes.length ? p.sizes : ["Standard size"];
+  fSize.innerHTML = sizes.map(function(s){ return '<option value="'+esc(s)+'">'+esc(s)+'</option>'; }).join("");
+  document.getElementById("sizeHint").textContent =
+    p.cat==="Couple Clothes" ? "Couple set, pack of 2. Medium size available."
+    : (p.sizes ? "Please choose your size." : "Standard size. You can confirm size details on WhatsApp after ordering.");
+}
+function refreshSummary(){
+  var p = byId(fProduct.value);
+  var t = totals(p, parseInt(fPack.value,10));
+  summaryEl.innerHTML =
+    '<div class="row"><span>'+esc(p.name)+' — '+esc(t.label)+'</span><span>'+rs(t.subtotal)+'</span></div>'
+    + (t.discount ? '<div class="row"><span>Pack discount</span><span>− '+rs(t.discount)+'</span></div>' : '')
+    + '<div class="row"><span>Free gift</span><span><b>'+esc(t.gift)+'</b></span></div>'
+    + '<div class="row total"><span>Total</span><span>'+rs(t.total)+'</span></div>'
+    + '<div class="row"><span>Advance now (JazzCash / SadaPay 0336 9520204)</span><span><b>'+rs(t.advance)+'</b></span></div>'
+    + '<div class="row"><span>Remaining cash on delivery</span><span><b>'+rs(t.cod)+'</b></span></div>';
+  return t;
+}
+function selectProduct(id, pack){
+  fProduct.value = id;
+  if(pack) fPack.value = String(pack);
+  refreshSizes(); refreshSummary();
+}
+fProduct.addEventListener("change", function(){ refreshSizes(); refreshSummary(); });
+fPack.addEventListener("change", refreshSummary);
+refreshSizes(); refreshSummary();
+
+/* screenshot preview + checks */
+var fShot = document.getElementById("fShot");
+var shotPreview = document.getElementById("shotPreview");
+var shotInfo = document.getElementById("shotInfo");
+function shotProblem(){
+  var f = fShot.files && fShot.files[0];
+  if(!f) return "Please upload your Rs 200 payment screenshot.";
+  if(f.type.indexOf("image/") !== 0) return "The screenshot must be an image file.";
+  if(f.size > MAX_SHOT_BYTES) return "Screenshot is larger than 6 MB. Please upload a smaller image.";
+  return "";
+}
+fShot.addEventListener("change", function(){
+  var f = fShot.files && fShot.files[0];
+  shotPreview.style.display = "none"; shotInfo.textContent = "";
+  if(!f) return;
+  var problem = shotProblem();
+  if(problem){ shotInfo.textContent = problem; return; }
+  shotInfo.textContent = f.name + " (" + Math.max(1, Math.round(f.size/1024)) + " KB) — ready.";
+  var url = URL.createObjectURL(f);
+  shotPreview.src = url; shotPreview.style.display = "block";
+});
+
+/* ---------------- submission ---------------- */
+var form = document.getElementById("orderForm");
+var msg = document.getElementById("formMsg");
+var submitBtn = document.getElementById("submitBtn");
+function showMsg(kind, html){
+  msg.className = "msg show " + kind;
+  msg.innerHTML = html;
+  msg.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function orderData(){
+  var p = byId(fProduct.value);
+  var pack = parseInt(fPack.value,10);
+  var t = totals(p, pack);
+  return {
+    name: document.getElementById("fName").value.trim(),
+    phone: document.getElementById("fPhone").value.trim(),
+    address: document.getElementById("fAddress").value.trim(),
+    city: document.getElementById("fCity").value.trim(),
+    product: p.name, size: fSize.value, pack: t.label,
+    total: rs(t.total), gift: t.gift,
+    advance: rs(t.advance), cod: rs(t.cod)
+  };
+}
+function waLink(d){
+  var text = "Assalamualaikum! I want to order from Hania Fashion Store.\n"
+    + "Name: " + d.name + "\nPhone: " + d.phone + "\nAddress: " + d.address + "\nCity: " + d.city
+    + "\nProduct: " + d.product + "\nSize: " + d.size + "\nPack: " + d.pack
+    + "\nTotal: " + d.total + "\nGift: " + d.gift
+    + "\nAdvance paid: " + d.advance + " (JazzCash/SadaPay)\nRemaining COD: " + d.cod
+    + "\nI am sending my payment screenshot here on WhatsApp.";
+  return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+}
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  var d = orderData();
+  if(!d.name || !d.phone || !d.address || !d.city){
+    showMsg("err", "<b>Please fill all fields:</b> name, phone, address and city are required."); return;
+  }
+  if(d.phone.replace(/\D/g,"").length < 10){
+    showMsg("err", "<b>Please enter a correct phone / WhatsApp number.</b>"); return;
+  }
+  var problem = shotProblem();
+  if(problem){ showMsg("err", "<b>" + esc(problem) + "</b>"); return; }
+
+  /* Option A: multipart endpoint (screenshot included) */
+  if(ORDER_ENDPOINT){
+    submitBtn.disabled = true; submitBtn.textContent = "Sending order…";
+    var fd = new FormData();
+    Object.keys(d).forEach(function(k){ fd.append(k, d[k]); });
+    fd.append("screenshot", fShot.files[0]);
+    fetch(ORDER_ENDPOINT, {method:"POST", body:fd})
+      .then(function(r){ if(!r.ok) throw new Error("bad response"); return r; })
+      .then(function(){
+        showMsg("ok", "<b>Order received, shukriya!</b> Your order and payment screenshot have been sent. "
+          + "Total " + esc(d.total) + " — Rs 200 advance paid, remaining " + esc(d.cod) + " cash on delivery. "
+          + "Please open and check your parcel in front of the rider before accepting.");
+        form.reset(); shotPreview.style.display="none"; shotInfo.textContent="";
+        refreshSizes(); refreshSummary();
+      })
+      .catch(function(){
+        showMsg("warn", "<b>Your order could not be sent online.</b> Please send it on WhatsApp instead, "
+          + "and attach your payment screenshot there so your order can be confirmed."
+          + '<br><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(d)+'">Send Order on WhatsApp</a>');
+      })
+      .finally(function(){ submitBtn.disabled = false; submitBtn.textContent = "Submit Order"; });
+    return;
+  }
+
+  /* Option B: Google Form (text fields only) */
+  if(GOOGLE_FORM_ACTION){
+    var body = new URLSearchParams();
+    ["name","phone","address","city","product","size","pack","total","gift"].forEach(function(k){
+      if(GOOGLE_FORM_ENTRIES[k]) body.append(GOOGLE_FORM_ENTRIES[k], d[k]);
+    });
+    fetch(GOOGLE_FORM_ACTION, {method:"POST", mode:"no-cors", body:body})
+      .then(function(){
+        showMsg("ok", "<b>Order details sent, shukriya!</b> One last step: Google Forms cannot take the "
+          + "payment screenshot without Google sign-in, so please also send your Rs 200 payment screenshot "
+          + "on WhatsApp to confirm your order."
+          + '<br><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(d)+'">Send Screenshot on WhatsApp</a>');
+      })
+      .catch(function(){
+        showMsg("warn", "<b>Your order could not be sent online.</b> Please send it on WhatsApp instead, "
+          + "and attach your payment screenshot there."
+          + '<br><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(d)+'">Send Order on WhatsApp</a>');
+      });
+    return;
+  }
+
+  /* Neither configured: honest fallback, order NOT sent */
+  showMsg("warn", "<b>Your order has NOT been sent yet.</b> Online order receiving is not connected on this page right now, "
+    + "so please tap the WhatsApp button below to send your order to <b>0336 9520204</b>. "
+    + "Your order details are already filled in the message — just press send in WhatsApp and "
+    + "<b>attach your Rs 200 payment screenshot</b> there so your order can be confirmed. "
+    + "Total " + esc(d.total) + ", remaining " + esc(d.cod) + " cash on delivery."
+    + '<br><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(d)+'">Send Order + Screenshot on WhatsApp</a>');
+});
+</script>
+</body>
+</html>
