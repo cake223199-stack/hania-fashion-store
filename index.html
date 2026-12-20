@@ -249,6 +249,16 @@
   .card{scroll-margin-top:16px}
   .card.highlight{outline:4px solid var(--rose);outline-offset:3px;box-shadow:0 0 0 8px rgba(214,51,132,.25),0 18px 40px rgba(194,24,91,.35)}
   .gift-strip button:active{transform:scale(.98)} .thumb.fit-contain,.gallery-main.fit-contain{object-fit:contain;background:#fff} .gallery-thumbs img.fit-contain{object-fit:contain;background:#fff}
+
+  /* payment badges + nowrap number */
+  .pay-num{white-space:nowrap;font-weight:800;letter-spacing:.02em}
+  .pay-badges{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle;margin:2px 4px}
+  .pay-badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px 3px 4px;font-size:.82rem;font-weight:800;line-height:1.2;color:#fff;white-space:nowrap}
+  .pay-badge i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#fff;font-size:.72rem;font-weight:900}
+  .pay-badge.jazz{background:#c8102e}.pay-badge.jazz i{color:#c8102e}
+  .pay-badge.sada{background:#00a651}.pay-badge.sada i{color:#00a651}
+  .advance-note .pay-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+  .advance-note .pay-num{font-size:1.2rem;color:var(--rose-dark);background:#fff;border:1.5px solid var(--rose-soft);border-radius:999px;padding:4px 14px}
 </style>
 </head>
 <body>
@@ -290,7 +300,7 @@ setTimeout(function(){clearInterval(iv);finish();},12000);})();
     </div>
   </section>
   <div class="wrap strip">
-    <div class="cell"><b>Rs 200 advance only</b><p>Send Rs 200 via JazzCash or EasyPaisa to confirm your order. The remaining amount is cash on delivery.</p></div>
+    <div class="cell"><b>Rs 200 advance only</b><p>Send Rs 200 via <span class="pay-badges"><span class="pay-badge jazz"><i>J</i>JazzCash</span><span class="pay-badge sada"><i>S</i>SadaPay</span></span> to <span class="pay-num">0336 9520204</span> to confirm your order. The remaining amount is cash on delivery.</p></div>
     <div class="cell"><b>Check before you accept</b><p>Open and check your parcel in front of the rider. Accept only if it is the same product you ordered.</p></div>
     <div class="cell"><b>7-day return</b><p>Wrong, different or incomplete product? Return it within 7 days.</p></div>
   </div>
@@ -329,7 +339,7 @@ setTimeout(function(){clearInterval(iv);finish();},12000);})();
     <div class="sec-head"><h2 id="how-h">How to Order</h2></div>
     <div class="steps">
       <div class="step"><div class="num">1</div><p><b>Choose your product</b> and tap Order. Pick your size and pack.</p></div>
-      <div class="step"><div class="num">2</div><p><b>Send Rs 200 advance only</b> via JazzCash or EasyPaisa to <b>0336 9520204</b> for order confirmation.</p></div>
+      <div class="step"><div class="num">2</div><p><b>Send Rs 200 advance only</b> via <span class="pay-badges"><span class="pay-badge jazz"><i>J</i>JazzCash</span><span class="pay-badge sada"><i>S</i>SadaPay</span></span> to <span class="pay-num">0336 9520204</span> for order confirmation.</p></div>
       <div class="step"><div class="num">3</div><p><b>Upload the payment screenshot</b> in the order form below and submit your order.</p></div>
       <div class="step"><div class="num">4</div><p><b>Pay the remaining amount cash on delivery.</b> Open and check the parcel in front of the rider before accepting.</p></div>
     </div>
@@ -352,7 +362,7 @@ setTimeout(function(){clearInterval(iv);finish();},12000);})();
     <div class="sec-head"><h2 id="order-h">Place Your Order</h2><p>Fill the form, send the Rs 200 advance, and upload your payment screenshot.</p></div>
     <form class="order-box" id="orderForm" novalidate>
       <div class="advance-note">
-        <span class="amt">Rs 200 advance only</span> — send via <b>JazzCash</b> or <b>EasyPaisa</b> to <b>0336 9520204</b>, then upload the payment screenshot below so your order can be confirmed. The remaining amount is <b>cash on delivery (COD)</b>.
+        <span class="amt">Rs 200 advance only</span> — send via<span class="pay-line"><span class="pay-badges"><span class="pay-badge jazz"><i>J</i>JazzCash</span><span class="pay-badge sada"><i>S</i>SadaPay</span></span><span class="pay-num">0336 9520204</span></span>then upload the payment screenshot below so your order can be confirmed. The remaining amount is <b>cash on delivery (COD)</b>.
       </div>
       <div class="form-grid">
         <div class="field"><label for="fName">Your name *</label><input id="fName" name="name" autocomplete="name" required placeholder="Full name"></div>
@@ -371,7 +381,7 @@ setTimeout(function(){clearInterval(iv);finish();},12000);})();
         <div class="field full">
           <label for="fShot">Payment screenshot (Rs 200 advance) *</label>
           <input id="fShot" name="screenshot" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required>
-          <span class="hint">Sirf real payment screenshot upload karen — JPG, PNG ya WebP image, maximum 6 MB. Blank ya bohat choti image accept nahi hogi. JazzCash / EasyPaisa Rs 200 advance ka screenshot hona chahiye.</span>
+          <span class="hint">Sirf real payment screenshot upload karen — JPG, PNG ya WebP image, maximum 6 MB. Blank ya bohat choti image accept nahi hogi. JazzCash / SadaPay Rs 200 advance ka screenshot hona chahiye.</span>
           <img id="shotPreview" alt="Preview of your payment screenshot">
           <span class="hint" id="shotInfo"></span>
         </div>
@@ -387,8 +397,8 @@ setTimeout(function(){clearInterval(iv);finish();},12000);})();
 
 <footer>
   <div class="serif">Mehwish Fashion Store</div>
-  <div>Order help on WhatsApp: <a href="https://wa.me/923369520204" target="_blank" rel="noopener">0336 9520204</a></div>
-  <div>Rs 200 advance only via JazzCash / EasyPaisa &middot; Remaining cash on delivery &middot; 7-day return</div>
+  <div>Order help on WhatsApp: <a href="https://wa.me/923369520204" target="_blank" rel="noopener" class="pay-num">0336 9520204</a></div>
+  <div>Rs 200 advance only via <span class="pay-badges"><span class="pay-badge jazz"><i>J</i>JazzCash</span><span class="pay-badge sada"><i>S</i>SadaPay</span></span> <span class="pay-num">0336 9520204</span> &middot; Remaining cash on delivery &middot; 7-day return</div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/923369520204?text=Assalamualaikum!%20I%20want%20to%20order%20from%20Mehwish%20Fashion%20Store." target="_blank" rel="noopener">WhatsApp Order</a>
@@ -575,7 +585,7 @@ function openModal(id){
   var p = modalProduct;
   var gal = (p.gallery && p.gallery.length) ? p.gallery : (p.img ? [p.img] : []);
   var specs = p.specs.map(function(x){ return "<tr><td>"+esc(x[0])+"</td><td>"+esc(x[1])+"</td></tr>"; }).join("")
-    + "<tr><td>Advance</td><td>Rs 200 only via JazzCash / EasyPaisa 0336 9520204</td></tr>"
+    + "<tr><td>Advance</td><td>Rs 200 only via JazzCash / SadaPay <span class='pay-num'>0336 9520204</span></td></tr>"
     + "<tr><td>Remaining</td><td>Cash on delivery</td></tr>"
     + "<tr><td>Return</td><td>7-day return for wrong / different / incomplete product</td></tr>";
   var thumbs = gal.map(function(g,i){ return '<button type="button" data-gal="'+i+'" aria-pressed="'+(i===0)+'"><img class="'+(p.fit==="contain"?"fit-contain":"")+'" src="'+g+'" alt="'+esc(p.name)+' picture '+(i+1)+'"></button>'; }).join("");
@@ -699,7 +709,7 @@ function refreshSummary(){
     + (t.discount ? '<div class="row"><span>Pack discount</span><span>− '+rs(t.discount)+'</span></div>' : '')
     + '<div class="row"><span>Free gift</span><span><b>'+esc(t.gift)+'</b></span></div>'
     + '<div class="row total"><span>Total</span><span>'+rs(t.total)+'</span></div>'
-    + '<div class="row"><span>Advance now (JazzCash / EasyPaisa 0336 9520204)</span><span><b>'+rs(t.advance)+'</b></span></div>'
+    + '<div class="row"><span>Advance now (JazzCash / SadaPay <span class="pay-num">0336 9520204</span>)</span><span><b>'+rs(t.advance)+'</b></span></div>'
     + '<div class="row"><span>Remaining cash on delivery</span><span><b>'+rs(t.cod)+'</b></span></div>';
   return t;
 }
@@ -770,7 +780,7 @@ function validateShot(){
     if(img.naturalWidth < 200 || img.naturalHeight < 200){
       shotCheck.problem="Ye image bohat choti hai ("+img.naturalWidth+"×"+img.naturalHeight+") — real payment screenshot upload karen.";
     } else if(looksBlank(img)){
-      shotCheck.problem="Warning: ye screenshot blank/khali lag raha hai. Real JazzCash / EasyPaisa payment screenshot upload karen.";
+      shotCheck.problem="Warning: ye screenshot blank/khali lag raha hai. Real JazzCash / SadaPay payment screenshot upload karen.";
     }
     if(shotCheck.problem){ shotInfo.textContent=shotCheck.problem; shotInfo.className="hint warn"; return shotCheck.problem; }
     shotPreview.src=url; shotPreview.style.display="block";
@@ -825,7 +835,7 @@ function waLink(d){
     + "\nName: " + d.name + "\nPhone: " + d.phone + "\nAddress: " + d.address + "\nCity: " + d.city
     + "\nSize: " + d.size + "\nPack: " + d.pack
     + "\nGift: " + d.gift
-    + "\nAdvance paid: " + d.advance + " (JazzCash/EasyPaisa)\nRemaining COD: " + d.cod
+    + "\nAdvance paid: " + d.advance + " (JazzCash/SadaPay)\nRemaining COD: " + d.cod
     + "\nMain apna payment screenshot bhi yahan bhej rahi hoon.";
   return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
 }
@@ -915,7 +925,7 @@ form.addEventListener("submit", function(e){
 
   /* Neither configured: honest fallback, order NOT sent */
   showMsg("warn", "<b>Your order has NOT been sent yet.</b> Online order receiving is not connected on this page right now, "
-    + "so please tap the WhatsApp button below to send your order to <b>0336 9520204</b>. "
+    + "so please tap the WhatsApp button below to send your order to <b class='pay-num'>0336 9520204</b>. "
     + "Your order details are already filled in the message — just press send in WhatsApp and "
     + "<b>attach your Rs 200 payment screenshot</b> there so your order can be confirmed. "
     + "Total " + esc(d.total) + ", remaining " + esc(d.cod) + " cash on delivery."
