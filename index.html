@@ -490,8 +490,7 @@ var PRODUCTS = [
 ];
 
 /* moving pictures: 6s animated WebP loops (GIF-style; true GIF was 3-6x heavier) */
-PRODUCTS[1].gif = IMGS[38];
-PRODUCTS[0].gif = IMGS[39];
+PRODUCTS.forEach(function(p){ if(p.id==="purple-mirror-maxi") p.gif=IMGS[38]; if(p.id==="maroon-lehenga") p.gif=IMGS[39]; });
 
 var COUPLE = [
   {id:"couple-king-queen", img:IMGS[40], gallery:[IMGS[40]], desc:"Matching couple night suits, husband aur wife dono ke liye, cotton, Medium size.", name:"Night Suit Pack of 2 Couple King Queen", price:3550, cat:"Couple Clothes", color:"linear-gradient(150deg,#3949ab,#1a237e)", sub:"Matching couple night suit, pack of 2", sizes:["Medium"], specs:[["Style","Matching couple pajama / night suit set"],["Fabric","Cotton jersey"],["Pack","Pack of 2 (his + hers)"],["Size","Medium available"]]},
